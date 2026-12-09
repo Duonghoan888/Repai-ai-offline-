@@ -1,7 +1,7 @@
-# REPAIR AI Offline MVP 0.1
+# REPAIR AI Offline MVP 0.3
 
 ## Tính năng
-- Tạo phiếu: ảnh bảng mạch, khách hàng, điện thoại, thiết bị, lỗi, ngày nhận, hẹn trả, thời gian sửa, ưu tiên, trạng thái, giá, đã thu, ghi chú.
+- Tạo phiếu: ảnh bảng mạch, khách hàng, điện thoại, địa chỉ nhà khách hàng, địa chỉ nơi sửa chữa, thiết bị, lỗi, ngày nhận, hẹn trả, thời gian sửa, ưu tiên, trạng thái, giá, đã thu, ghi chú.
 - Lưu dữ liệu và ảnh trong IndexedDB trên thiết bị.
 - Tự ưu tiên phiếu quá hạn, trạng thái đang xử lý, mức gấp/cao và ngày hẹn.
 - Tìm kiếm, lọc, xem chi tiết, sửa và xóa phiếu.
@@ -25,3 +25,17 @@ Dữ liệu phiếu và ảnh lưu trong IndexedDB của trình duyệt trên t�
 
 ## Nâng cấp native
 Flutter + SQLite (Drift), lưu ảnh trong thư mục riêng ứng dụng, khóa PIN/biometric, sao lưu/khôi phục và thông báo cục bộ.
+
+
+## Cập nhật 0.3
+- Bổ sung hai trường địa chỉ: địa chỉ nhà khách hàng và địa chỉ nơi cần sửa chữa.
+- Tìm kiếm phiếu theo cả hai địa chỉ.
+- Phiếu cũ không bị xóa; hai trường địa chỉ để trống cho đến khi người dùng bổ sung khi chỉnh sửa phiếu.
+
+
+## Phiếu sửa chữa v0.4
+- Khách hàng: tên, số điện thoại, địa chỉ nhà và địa chỉ sửa chữa.
+- Thiết bị: loại thiết bị, hãng sản xuất, model.
+- Tiếp nhận: tình trạng ban đầu, ngày nhận, ngày trả dự kiến, mức ưu tiên.
+- Xử lý: chi tiết sửa chữa, tổng chi phí, đã thu, thời hạn bảo hành (tháng).
+- Dữ liệu tiếp tục dùng IndexedDB cùng tên cơ sở dữ liệu `repair-ai-local` để tương thích với dữ liệu bản trước trên cùng trình duyệt/thiết bị.

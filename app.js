@@ -15,24 +15,66 @@ function say(s){let t=$("#toast");t.textContent=s;t.classList.add("show");setTim
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function late(j){return j.deadline&&j.deadline<today()&&!["done","returned"].includes(j.status)}
 function sorted(a){return [...a].sort((x,y)=>(late(x)?0:1)-(late(y)?0:1)||({working:0,new:1,waiting:2,done:3,returned:4}[x.status]-{working:0,new:1,waiting:2,done:3,returned:4}[y.status])||({urgent:0,high:1,normal:2}[x.priority]-{urgent:0,high:1,normal:2}[y.priority])||(x.deadline||"9999").localeCompare(y.deadline||"9999"))}
-function card(j){return `<article class="job" data-open="${j.id}"><div class="thumb">${j.photos?.[0]?`<img src="${j.photos[0]}">`:"▧"}</div><div class="info"><div class="topline"><b>${esc(j.device)}</b><span class="status ${late(j)?"late":j.status}">${late(j)?"Quá hạn":labels[j.status]}</span></div><div class="meta">${esc(j.customer)} · ${esc(j.phone||"Chưa có SĐT")}<br>Hẹn trả: ${date(j.deadline)} · ${j.id}</div><div class="foot"><span>${cash(j.price)} · Thu ${cash(j.paid)}</span><span>${j.priority==="urgent"?"GẤP":j.priority==="high"?"ƯU TIÊN":""}</span></div></div></article>`}
+function card(j){return `<article class="job" data-open="${j.id}"><div class="thumb">${j.photos?.[0]?`<img src="${j.photos[0]}">`:"▧"}</div><div class="info"><div class="topline"><b>${esc([j.device,j.manufacturer,j.model].filter(Boolean).join(" · "))}</b><span class="status ${late(j)?"late":j.status}">${late(j)?"Quá hạn":labels[j.status]}</span></div><div class="meta">${esc(j.customer)} · ${esc(j.phone||"Chưa có SĐT")}<br>Hẹn trả: ${date(j.deadline)} · ${j.id}</div><div class="foot"><span>${cash(j.price)} · Thu ${cash(j.paid)}</span><span>${j.priority==="urgent"?"GẤP":j.priority==="high"?"ƯU TIÊN":""}</span></div></div></article>`}
 async function render(){let a=await all(),active=a.filter(j=>j.status!=="returned"),price=a.reduce((s,j)=>s+ +j.price,0),paid=a.reduce((s,j)=>s+ +j.paid,0);
 $("#total").textContent=a.length;$("#working").textContent=a.filter(j=>j.status==="working").length;$("#waiting").textContent=a.filter(j=>j.status==="waiting").length;$("#late").textContent=a.filter(late).length;
 $("#sumPrice").textContent=cash(price);$("#sumPaid").textContent=cash(paid);$("#sumDue").textContent=cash(Math.max(0,price-paid));
-$("#priority").innerHTML=active.length?sorted(active).slice(0,5).map(card).join(""):'<div class="empty"><b>Chưa có phiếu sửa chữa</b>Tạo phiếu đầu tiên để bắt đầu.</div>';
-let q=($("#search")?.value||"").toLowerCase().trim(),arr=sorted(a).filter(j=>(filter==="all"||j.status===filter)&&(!q||[j.id,j.customer,j.phone,j.device,j.fault].join(" ").toLowerCase().includes(q)));
+$("#priorityList").innerHTML=active.length?sorted(active).slice(0,5).map(card).join(""):'<div class="empty"><b>Chưa có phiếu sửa chữa</b>Tạo phiếu đầu tiên để bắt đầu.</div>';
+let q=($("#search")?.value||"").toLowerCase().trim(),arr=sorted(a).filter(j=>(filter==="all"||j.status===filter)&&(!q||[j.id,j.customer,j.phone,j.customerAddress,j.serviceAddress,j.device,j.manufacturer,j.model,j.fault,j.repairDetails,j.notes].join(" ").toLowerCase().includes(q)));
 $("#jobsList").innerHTML=arr.length?arr.map(card).join(""):'<div class="empty">Không tìm thấy phiếu.</div>';
 $("#rPrice").textContent=cash(price);$("#rPaid").textContent=cash(paid);$("#rDue").textContent=cash(Math.max(0,price-paid));$("#rReturned").textContent=a.filter(j=>j.status==="returned").length;
 let debts=sorted(a.filter(j=>+j.price>+j.paid));$("#debts").innerHTML=debts.length?debts.map(card).join(""):'<div class="empty">Không có công nợ.</div>';$("#count").textContent=`${a.length} phiếu đang lưu trên điện thoại.`;$$("[data-open]").forEach(e=>e.onclick=()=>detail(e.dataset.open))}
 function page(name){$$(".view").forEach(x=>x.classList.toggle("active",x.id===name));$$(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===name));window.scrollTo(0,0);render()}
 $$("[data-page]").forEach(b=>b.onclick=()=>{if(b.dataset.page==="form")reset();page(b.dataset.page)});
-function reset(){photos=[];$("#jobForm").reset();$("#id").value="";$("#received").value=today();$("#preview").innerHTML="";$("#formHeading").textContent="Tạo phiếu sửa chữa";$("#save").textContent="Lưu phiếu"}
+function reset(){photos=[];$("#jobForm").reset();$("#id").value="";$("#received").value=today();$("#preview").innerHTML="";if($("#photoHelp"))$("#photoHelp").textContent="Ảnh sẽ hiện ở đây trước khi lưu phiếu." ;$("#formHeading").textContent="Tạo phiếu sửa chữa";$("#save").textContent="Lưu phiếu"}
 $("#cancel").onclick=()=>{reset();page("jobs")};
-async function compress(f){return new Promise((ok,no)=>{let r=new FileReader();r.onerror=no;r.onload=()=>{let im=new Image();im.onerror=no;im.onload=()=>{let sc=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.78))};im.src=r.result};r.readAsDataURL(f)})}
-$("#photos").onchange=async e=>{for(let f of e.target.files){if(f.type.startsWith("image/"))try{photos.push(await compress(f))}catch{say("Không đọc được ảnh")}}$("#preview").innerHTML=photos.map(x=>`<img src="${x}">`).join("");e.target.value=""};
-$("#jobForm").onsubmit=async e=>{e.preventDefault();let id=$("#id").value||code(),old=$("#id").value?await get(id):null,price=+$("#price").value||0,paid=+$("#paid").value||0;if(paid>price&&price&&!confirm("Đã thu cao hơn giá sửa. Vẫn lưu?"))return;let j={id,customer:$("#customer").value.trim(),phone:$("#phone").value.trim(),device:$("#device").value.trim(),fault:$("#fault").value.trim(),received:$("#received").value,deadline:$("#deadline").value,duration:+$("#duration").value||0,priority:$("#priority").value,status:$("#status").value,price,paid,notes:$("#notes").value.trim(),photos,createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};try{await put(j);reset();say("Đã lưu phiếu "+id);page("jobs")}catch(err){console.error(err);say("Không lưu được. Có thể bộ nhớ đã đầy.")}};
-async function detail(id){let j=await get(id);if(!j)return;$("#detailBody").innerHTML=`<div class="dphotos">${(j.photos||[]).map(x=>`<img src="${x}">`).join("")}</div>${[["Mã phiếu",j.id],["Khách hàng",j.customer],["Điện thoại",j.phone||"—"],["Thiết bị",j.device],["Lỗi",j.fault||"—"],["Ngày nhận / hẹn",date(j.received)+" / "+date(j.deadline)],["Thời gian sửa",(j.duration||0)+" giờ"],["Trạng thái",labels[j.status]],["Giá / đã thu",cash(j.price)+" / "+cash(j.paid)],["Ghi chú",j.notes||"—"]].map(([k,v])=>`<div class="dline"><span>${k}</span>${esc(v)}</div>`).join("")}<div class="dactions"><button class="secondary" id="edit">Sửa phiếu</button><button class="danger" id="remove">Xóa phiếu</button></div>`;$("#detail").showModal();$("#close").onclick=()=>$("#detail").close();$("#edit").onclick=()=>edit(id);$("#remove").onclick=async()=>{if(confirm("Xóa phiếu khỏi điện thoại?")){await del(id);$("#detail").close();say("Đã xóa phiếu");render()}}}
-async function edit(id){let j=await get(id);$("#detail").close();photos=[...(j.photos||[])];for(let k of ["customer","phone","device","fault","received","deadline","duration","priority","status","price","paid","notes"])$("#"+k).value=j[k]??"";$("#id").value=id;$("#preview").innerHTML=photos.map(x=>`<img src="${x}">`).join("");$("#formHeading").textContent="Chỉnh sửa phiếu";$("#save").textContent="Cập nhật phiếu";page("form")}
+async function compress(f){
+  // Read through createImageBitmap where supported; fall back to Image/FileReader for older Android browsers.
+  let bitmap=null;
+  try { if("createImageBitmap" in window) bitmap=await createImageBitmap(f); } catch(err) {}
+  let w,h,draw;
+  if(bitmap){w=bitmap.width;h=bitmap.height;draw=ctx=>ctx.drawImage(bitmap,0,0,w,h);}
+  else {
+    let data=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error||new Error("Không đọc được tệp"));r.readAsDataURL(f)});
+    let im=await new Promise((ok,no)=>{let x=new Image();x.onload=()=>ok(x);x.onerror=()=>no(new Error("Định dạng ảnh không được hỗ trợ"));x.src=data});
+    w=im.naturalWidth||im.width;h=im.naturalHeight||im.height;draw=ctx=>ctx.drawImage(im,0,0,w,h);
+  }
+  if(!w||!h) throw new Error("Ảnh không hợp lệ");
+  const scale=Math.min(1,1400/Math.max(w,h)),canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Không xử lý được ảnh");
+  // draw with scaled destination dimensions
+  if(bitmap)ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  else {
+    let data=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+    let im=await new Promise((ok,no)=>{let x=new Image();x.onload=()=>ok(x);x.onerror=no;x.src=data});
+    ctx.drawImage(im,0,0,canvas.width,canvas.height);
+  }
+  if(bitmap)bitmap.close();
+  return canvas.toDataURL("image/jpeg",.78);
+}
+function showPhotos(){
+  $("#preview").innerHTML=photos.map((x,i)=>`<div class="preview-item"><img src="${x}" alt="Ảnh ${i+1}"><button type="button" class="remove-photo" data-photo="${i}" aria-label="Xóa ảnh">×</button></div>`).join("");
+  $("#photoHelp").textContent=photos.length?`Đã chọn ${photos.length} ảnh. Ảnh sẽ được lưu cùng phiếu.`:"Ảnh sẽ hiện ở đây trước khi lưu phiếu.";
+}
+$("#preview").onclick=e=>{let b=e.target.closest("[data-photo]");if(!b)return;photos.splice(Number(b.dataset.photo),1);showPhotos()};
+$("#photos").addEventListener("change",async e=>{
+  const files=[...(e.target.files||[])];let added=0,failed=0;
+  if(!files.length)return;
+  say("Đang xử lý ảnh...");
+  for(const f of files){
+    if(!f.type.startsWith("image/")){failed++;continue}
+    try{photos.push(await compress(f));added++}catch(err){console.error("Photo import error:",err);failed++}
+  }
+  showPhotos();
+  e.target.value="";
+  if(added&&failed)say(`Đã thêm ${added} ảnh; ${failed} ảnh không đọc được.`);
+  else if(added)say(`Đã thêm ${added} ảnh.`);
+  else say("Không đọc được ảnh. Hãy thử ảnh JPG hoặc PNG.");
+});
+$("#jobForm").onsubmit=async e=>{e.preventDefault();let id=$("#id").value||code(),old=$("#id").value?await get(id):null,price=+$("#price").value||0,paid=+$("#paid").value||0;if(paid>price&&price&&!confirm("Đã thu cao hơn giá sửa. Vẫn lưu?"))return;let j={id,customer:$("#customer").value.trim(),phone:$("#phone").value.trim(),customerAddress:$("#customerAddress").value.trim(),serviceAddress:$("#serviceAddress").value.trim(),device:$("#device").value.trim(),manufacturer:$("#manufacturer").value.trim(),model:$("#model").value.trim(),fault:$("#fault").value.trim(),received:$("#received").value,deadline:$("#deadline").value,duration:+$("#duration").value||0,priority:$("#priority").value,status:$("#status").value,price,paid,warrantyMonths:+$("#warrantyMonths").value||0,repairDetails:$("#repairDetails").value.trim(),notes:$("#repairDetails").value.trim(),photos,createdAt:old?.createdAt||Date.now(),updatedAt:Date.now()};try{await put(j);reset();say("Đã lưu phiếu "+id);page("jobs")}catch(err){console.error(err);say("Không lưu được. Có thể bộ nhớ đã đầy.")}};
+async function detail(id){let j=await get(id);if(!j)return;$("#detailBody").innerHTML=`<div class="dphotos">${(j.photos||[]).map(x=>`<img src="${x}">`).join("")}</div>${[["Mã phiếu",j.id],["Khách hàng",j.customer],["Điện thoại",j.phone||"—"],["Địa chỉ nhà khách hàng",j.customerAddress||"—"],["Địa chỉ nơi sửa chữa",j.serviceAddress||"Trùng địa chỉ nhà khách hàng / chưa cung cấp"],["Thiết bị",j.device||"—"],["Hãng sản xuất",j.manufacturer||"—"],["Model",j.model||"—"],["Tình trạng ban đầu",j.fault||"—"],["Ngày nhận / ngày trả",date(j.received)+" / "+date(j.deadline)],["Mức ưu tiên",j.priority==="urgent"?"Gấp":j.priority==="high"?"Cao":"Bình thường"],["Thời gian sửa",(j.duration||0)+" giờ"],["Trạng thái",labels[j.status]],["Chi tiết sửa chữa",j.repairDetails||j.notes||"—"],["Tổng chi phí / đã thu",cash(j.price)+" / "+cash(j.paid)],["Thời hạn bảo hành",(j.warrantyMonths||0)+" tháng"]].map(([k,v])=>`<div class="dline"><span>${k}</span>${esc(v)}</div>`).join("")}<div class="dactions"><button class="secondary" id="edit">Sửa phiếu</button><button class="danger" id="remove">Xóa phiếu</button></div>`;$("#detail").showModal();$("#close").onclick=()=>$("#detail").close();$("#edit").onclick=()=>edit(id);$("#remove").onclick=async()=>{if(confirm("Xóa phiếu khỏi điện thoại?")){await del(id);$("#detail").close();say("Đã xóa phiếu");render()}}}
+async function edit(id){let j=await get(id);$("#detail").close();photos=[...(j.photos||[])];for(let k of ["customer","phone","customerAddress","serviceAddress","device","manufacturer","model","fault","received","deadline","duration","priority","status","price","paid","warrantyMonths","repairDetails"])$("#"+k).value=j[k]??"";$("#id").value=id;showPhotos();$("#formHeading").textContent="Chỉnh sửa phiếu";$("#save").textContent="Cập nhật phiếu";page("form")}
 $(".filters").onclick=e=>{let b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;$$("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));render()};$("#search").oninput=render;
 $("#export").onclick=async()=>{let blob=new Blob([JSON.stringify({app:"REPAIR_AI_OFFLINE",version:1,exportedAt:new Date().toISOString(),jobs:await all()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`REPAIR_AI_Backup_${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);say("Đã tạo file sao lưu")};
 $("#import").onclick=async()=>{let f=$("#importFile").files[0];if(!f)return say("Hãy chọn file sao lưu");if(!confirm("Khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại. Tiếp tục?"))return;try{let x=JSON.parse(await f.text());if(x.app!=="REPAIR_AI_OFFLINE"||!Array.isArray(x.jobs))throw 0;for(let j of await all())await del(j.id);for(let j of x.jobs)await put(j);$("#importFile").value="";render();say("Đã khôi phục "+x.jobs.length+" phiếu")}catch{say("File sao lưu không hợp lệ")}};
