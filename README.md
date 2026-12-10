@@ -1,4 +1,4 @@
-# REPAIR AI Offline MVP 0.3
+# REPAIR AI Offline MVP 0.5
 
 ## Tính năng
 - Tạo phiếu: ảnh bảng mạch, khách hàng, điện thoại, địa chỉ nhà khách hàng, địa chỉ nơi sửa chữa, thiết bị, lỗi, ngày nhận, hẹn trả, thời gian sửa, ưu tiên, trạng thái, giá, đã thu, ghi chú.
@@ -33,9 +33,20 @@ Flutter + SQLite (Drift), lưu ảnh trong thư mục riêng ứng dụng, khóa
 - Phiếu cũ không bị xóa; hai trường địa chỉ để trống cho đến khi người dùng bổ sung khi chỉnh sửa phiếu.
 
 
-## Phiếu sửa chữa v0.4
+## Phiếu sửa chữa v0.5
 - Khách hàng: tên, số điện thoại, địa chỉ nhà và địa chỉ sửa chữa.
 - Thiết bị: loại thiết bị, hãng sản xuất, model.
 - Tiếp nhận: tình trạng ban đầu, ngày nhận, ngày trả dự kiến, mức ưu tiên.
 - Xử lý: chi tiết sửa chữa, tổng chi phí, đã thu, thời hạn bảo hành (tháng).
 - Dữ liệu tiếp tục dùng IndexedDB cùng tên cơ sở dữ liệu `repair-ai-local` để tương thích với dữ liệu bản trước trên cùng trình duyệt/thiết bị.
+
+
+Media update v0.5: attach multiple videos and audio files to a repair ticket, preview/play them, and download each file. Video/audio file limit: 25 MB per file. Media is stored locally in IndexedDB with the ticket and included in JSON backup.
+
+
+## Media attachments (v0.5)
+- Attach multiple videos and audio recordings to each repair ticket.
+- Preview/play video and audio in the ticket form and ticket details.
+- Download each image, video, or audio attachment from ticket details.
+- Video/audio files are stored locally with the ticket and included in JSON backup/restore.
+- Limit: 25 MB per video/audio file. Large media may use substantial phone storage; export backups regularly.
