@@ -1,4 +1,4 @@
-# REPAIR AI Offline MVP 0.5
+# FixTrack — Repair Management v0.5
 
 ## Tính năng
 - Tạo phiếu: ảnh bảng mạch, khách hàng, điện thoại, địa chỉ nhà khách hàng, địa chỉ nơi sửa chữa, thiết bị, lỗi, ngày nhận, hẹn trả, thời gian sửa, ưu tiên, trạng thái, giá, đã thu, ghi chú.
@@ -50,3 +50,10 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Download each image, video, or audio attachment from ticket details.
 - Video/audio files are stored locally with the ticket and included in JSON backup/restore.
 - Limit: 25 MB per video/audio file. Large media may use substantial phone storage; export backups regularly.
+
+
+## Brand identity
+- Product name: FixTrack
+- Descriptor: Repair Management
+- Tagline: Track Every Repair. Manage Every Detail.
+- Primary colors: Deep Navy (#10243B), Track Blue (#1677D2), Service Teal (#12B8B0).

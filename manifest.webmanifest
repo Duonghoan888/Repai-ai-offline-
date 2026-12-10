@@ -1,18 +1,14 @@
 {
-  "name": "REPAIR AI Offline",
-  "short_name": "REPAIR AI",
+  "name": "FixTrack — Repair Management",
+  "short_name": "FixTrack",
+  "description": "Offline repair ticket, customer and workshop management",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f5f9",
-  "theme_color": "#14233d",
+  "background_color": "#f3f6fa",
+  "theme_color": "#10243b",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
   ]
 }
