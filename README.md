@@ -59,8 +59,14 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Primary colors: Deep Navy (#10243B), Track Blue (#1677D2), Service Teal (#12B8B0).
 
 
-## Quản lý linh kiện (v1.1)
+## Quản lý linh kiện (v1.2)
 - Mỗi phiếu có thể ghi nhiều linh kiện: tên, mã, số lượng, đơn giá và ghi chú.
 - Thành tiền từng dòng và tổng tiền linh kiện được tính tự động.
 - Chi phí linh kiện được theo dõi riêng, KHÔNG tự cộng vào Tổng chi phí sửa chữa hoặc công nợ khách hàng.
 - Dữ liệu linh kiện được lưu cùng phiếu và có trong bản sao lưu JSON.
+
+
+## Quản lý linh kiện v1.2
+- Bổ sung tình trạng linh kiện: mới hoặc đã qua sử dụng.
+- Bổ sung địa chỉ mua linh kiện cho từng dòng linh kiện.
+- Thông tin được lưu riêng theo từng phiếu; tổng tiền linh kiện vẫn không cộng vào tổng chi phí sửa chữa.
