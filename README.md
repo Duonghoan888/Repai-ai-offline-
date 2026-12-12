@@ -76,3 +76,9 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Loại thiết bị và hãng sản xuất được chọn từ danh sách thả xuống.
 - Có lựa chọn Khác.
 - Giá trị thiết bị/hãng tùy chỉnh đã lưu từ các phiếu cũ vẫn được giữ khi mở phiếu.
+
+
+## FixTrack v1.4 – Thời gian sửa dự kiến
+- Chuyển thời gian sửa thành danh sách chọn sẵn: 30 phút, 1–12 giờ và 1–7 ngày.
+- Giá trị vẫn được lưu theo giờ để tương thích với dữ liệu phiếu cũ.
+- Thời gian tùy chỉnh đã lưu trước đây vẫn được giữ khi mở phiếu.
