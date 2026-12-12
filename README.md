@@ -89,3 +89,11 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Bổ sung trường ý kiến khách hàng trong từng phiếu.
 - Tên thợ và ý kiến khách hàng được lưu cùng phiếu, hiển thị trong chi tiết phiếu và nằm trong file sao lưu/khôi phục JSON.
 - Các phiếu cũ vẫn mở bình thường; hai trường mới để trống nếu chưa có dữ liệu.
+
+
+## FixTrack v1.6 – Ảnh linh kiện riêng
+- Mỗi linh kiện có thể đính kèm một ảnh riêng, hiển thị dạng thumbnail nhỏ ở góc trên bên phải của thẻ linh kiện.
+- Có thể chụp ảnh bằng camera hoặc chọn ảnh từ thư viện; ảnh được nén trước khi lưu.
+- Có thể đổi ảnh hoặc xóa ảnh; ảnh hiển thị trong chi tiết phiếu và có thể tải xuống.
+- Ảnh được lưu cùng dữ liệu linh kiện trong IndexedDB và đi kèm bản sao lưu JSON.
+- Dữ liệu phiếu cũ và linh kiện cũ vẫn tương thích; trường ảnh để trống nếu chưa có ảnh.
