@@ -82,3 +82,10 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Chuyển thời gian sửa thành danh sách chọn sẵn: 30 phút, 1–12 giờ và 1–7 ngày.
 - Giá trị vẫn được lưu theo giờ để tương thích với dữ liệu phiếu cũ.
 - Thời gian tùy chỉnh đã lưu trước đây vẫn được giữ khi mở phiếu.
+
+
+## Cập nhật v1.5 – Thợ sửa chữa và ý kiến khách hàng
+- Bổ sung danh sách chọn tên thợ sửa chữa; có thể thêm tên mới ngay tại phiếu. Danh sách tên thợ được lưu riêng trên thiết bị.
+- Bổ sung trường ý kiến khách hàng trong từng phiếu.
+- Tên thợ và ý kiến khách hàng được lưu cùng phiếu, hiển thị trong chi tiết phiếu và nằm trong file sao lưu/khôi phục JSON.
+- Các phiếu cũ vẫn mở bình thường; hai trường mới để trống nếu chưa có dữ liệu.
