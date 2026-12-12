@@ -97,3 +97,12 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Có thể đổi ảnh hoặc xóa ảnh; ảnh hiển thị trong chi tiết phiếu và có thể tải xuống.
 - Ảnh được lưu cùng dữ liệu linh kiện trong IndexedDB và đi kèm bản sao lưu JSON.
 - Dữ liệu phiếu cũ và linh kiện cũ vẫn tương thích; trường ảnh để trống nếu chưa có ảnh.
+
+
+## v1.7 — Danh mục linh kiện độc lập
+- Thêm màn hình Danh mục linh kiện riêng, không nằm trong phiếu sửa chữa.
+- Lưu tên, nhóm, mã/OEM, hãng tương thích, tình trạng mới/đã qua sử dụng, số lượng, giá tham khảo, địa chỉ mua, ảnh và ghi chú.
+- Tìm kiếm, chỉnh sửa và xóa linh kiện.
+- Phiếu sửa chữa mới không còn hiển thị danh sách chi tiết linh kiện dài dòng. Dữ liệu linh kiện cũ đã gắn trong các phiếu cũ vẫn được giữ trong hồ sơ cũ.
+- Sao lưu/khôi phục bao gồm cả danh mục linh kiện.
+- Nâng IndexedDB lên phiên bản 2 và tạo kho `partsCatalog`; dữ liệu phiếu cũ được giữ nguyên.
