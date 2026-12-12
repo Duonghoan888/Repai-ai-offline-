@@ -70,3 +70,9 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Bổ sung tình trạng linh kiện: mới hoặc đã qua sử dụng.
 - Bổ sung địa chỉ mua linh kiện cho từng dòng linh kiện.
 - Thông tin được lưu riêng theo từng phiếu; tổng tiền linh kiện vẫn không cộng vào tổng chi phí sửa chữa.
+
+
+## FixTrack v1.3 – Danh mục chọn sẵn
+- Loại thiết bị và hãng sản xuất được chọn từ danh sách thả xuống.
+- Có lựa chọn Khác.
+- Giá trị thiết bị/hãng tùy chỉnh đã lưu từ các phiếu cũ vẫn được giữ khi mở phiếu.
