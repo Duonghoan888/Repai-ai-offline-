@@ -1,4 +1,4 @@
-# FixTrack — Repair Management v0.5
+# FixTrack — Repair Management v1.9
 
 ## Tính năng
 - Tạo phiếu: ảnh bảng mạch, khách hàng, điện thoại, địa chỉ nhà khách hàng, địa chỉ nơi sửa chữa, thiết bị, lỗi, ngày nhận, hẹn trả, thời gian sửa, ưu tiên, trạng thái, giá, đã thu, ghi chú.
@@ -114,3 +114,15 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Xem trước video, xem lại trong chi tiết phiếu và tải video về.
 - Ảnh/video được lưu trong dữ liệu phiếu và nằm trong file sao lưu JSON.
 - Giới hạn video 25 MB mỗi tệp; ảnh tối đa 15 MB trước khi nén.
+
+
+## Cập nhật v1.9 — Sao lưu và khôi phục an toàn
+- Xuất JSON phiên bản 4, gồm phiếu sửa chữa, danh mục linh kiện, kỹ thuật viên và số lượng kiểm tra.
+- Kiểm tra file JSON, mã phiếu/mã linh kiện và mã trùng trước khi ghi dữ liệu.
+- Hỗ trợ file sao lưu cũ phiên bản 2/3 (nếu đúng cấu trúc REPAIR_AI_OFFLINE).
+- Khôi phục phiếu và danh mục trong một giao dịch IndexedDB read-write; nếu giao dịch lỗi, IndexedDB tự hủy thay đổi thay vì xóa dở dữ liệu.
+- Hiển thị tên file, ngày sao lưu và số lượng dữ liệu trước khi xác nhận khôi phục.
+- Đọc lại dữ liệu sau khôi phục để đối chiếu số lượng.
+- Thông báo lỗi cụ thể hơn; không còn xóa từng phiếu bằng nhiều giao dịch riêng lẻ.
+
+**Lưu ý:** Sao lưu vẫn là file cục bộ do người dùng tải xuống. Sau khi xuất, hãy kiểm tra thư mục Tải xuống và giữ ít nhất hai bản sao ở hai nơi khác nhau. Phiên bản này chưa được kiểm thử trực tiếp trên thiết bị Android của người dùng; cần thử bằng bản sao lưu phụ trước khi khôi phục dữ liệu quan trọng.

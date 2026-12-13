@@ -107,7 +107,70 @@ $("#jobForm").onsubmit=async e=>{e.preventDefault();let id=$("#id").value||code(
 async function detail(id){let j=await get(id);if(!j)return;$("#detailBody").innerHTML=`<div class="dphotos">${(j.photos||[]).map((x,i)=>`<a href="${x}" download="REPAIR_${j.id}_anh_${i+1}.jpg"><img src="${x}" alt="Ảnh ${i+1}"></a>`).join("")}</div><h4>Video</h4><div class="dmedia">${mediaMarkup(j.videos||[],"video")||"Chưa có video."}</div><h4>Âm thanh</h4><div class="dmedia">${mediaMarkup(j.audios||[],"audio")||"Chưa có âm thanh."}</div>${(j.parts||[]).length?`<h4>Chi tiết linh kiện (theo dõi riêng)</h4>${(j.parts||[]).map((p,i)=>`<div class="dline part-detail-line">${p.imageData?`<a href="${p.imageData}" download="FixTrack_${j.id}_linhkien_${i+1}.jpg"><img class="part-detail-image" src="${p.imageData}" alt="Ảnh linh kiện ${i+1}"></a>`:""}${p.videoData?`<video class="part-detail-video" src="${p.videoData}" controls playsinline></video><a class="part-video-download" href="${p.videoData}" download="FixTrack_${j.id}_linhkien_${i+1}.mp4">Tải video</a>`:""}<div><b>${i+1}. ${esc(p.name||"Linh kiện")}</b><br>${esc(p.code||"—")} · SL ${Number(p.qty)||0} · ${cash((Number(p.qty)||0)*(Number(p.unitPrice)||0))}<br>Tình trạng: ${p.condition==="used"?"Đã qua sử dụng":"Mới"}${p.purchaseAddress?`<br>Địa chỉ mua: ${esc(p.purchaseAddress)}`:""}${p.note?`<br>Ghi chú: ${esc(p.note)}`:""}</div></div>`).join("")}<div class="parts-total"><span>Tổng tiền linh kiện riêng</span><strong>${cash((j.parts||[]).reduce((sum,p)=>sum+(Number(p.qty)||0)*(Number(p.unitPrice)||0),0))}</strong></div>`:"<h4>Chi tiết linh kiện</h4><p class=\"muted\">Chưa ghi nhận linh kiện.</p>"}${[["Mã phiếu",j.id],["Khách hàng",j.customer],["Điện thoại",j.phone||"—"],["Địa chỉ nhà khách hàng",j.customerAddress||"—"],["Địa chỉ nơi sửa chữa",j.serviceAddress||"Trùng địa chỉ nhà khách hàng / chưa cung cấp"],["Thiết bị",j.device||"—"],["Hãng sản xuất",j.manufacturer||"—"],["Model",j.model||"—"],["Tình trạng ban đầu",j.fault||"—"],["Ngày nhận / ngày trả",date(j.received)+" / "+date(j.deadline)],["Mức ưu tiên",j.priority==="urgent"?"Gấp":j.priority==="high"?"Cao":"Bình thường"],["Thời gian sửa",(j.duration||0)+" giờ"],["Trạng thái",labels[j.status]],["Chi tiết sửa chữa",j.repairDetails||j.notes||"—"],["Thợ sửa chữa",j.technician||"—"],["Ý kiến khách hàng",j.customerOpinion||"—"],["Tổng chi phí / đã thu",cash(j.price)+" / "+cash(j.paid)],["Thời hạn bảo hành",(j.warrantyMonths||0)+" tháng"]].map(([k,v])=>`<div class="dline"><span>${k}</span>${esc(v)}</div>`).join("")}<div class="dactions"><button class="secondary" id="edit">Sửa phiếu</button><button class="danger" id="remove">Xóa phiếu</button></div>`;$("#detail").showModal();$("#close").onclick=()=>$("#detail").close();$("#edit").onclick=()=>edit(id);$("#remove").onclick=async()=>{if(confirm("Xóa phiếu khỏi điện thoại?")){await del(id);$("#detail").close();say("Đã xóa phiếu");render()}}}
 async function edit(id){let j=await get(id);$("#detail").close();photos=[...(j.photos||[])];videos=[...(j.videos||[])];audios=[...(j.audios||[])];parts=(j.parts||[]).map(p=>({...p}));for(let k of ["customer","phone","customerAddress","serviceAddress","device","manufacturer","model","fault","received","deadline","duration","priority","status","price","paid","warrantyMonths","repairDetails","customerOpinion"]){const el=$("#"+k),v=j[k]??"";if(el.tagName==="SELECT"&&v&&! [...el.options].some(o=>o.value===v)){const opt=document.createElement("option");opt.value=v;opt.textContent=v+" (đã lưu)";el.add(opt)}el.value=v;}renderTechnicians(j.technician||"");$("#id").value=id;showPhotos();renderMediaPreviews();renderParts();$("#formHeading").textContent="Chỉnh sửa phiếu";$("#save").textContent="Cập nhật phiếu";page("form")}
 $(".filters").onclick=e=>{let b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;$$("[data-filter]").forEach(x=>x.classList.toggle("selected",x===b));render()};$("#search").oninput=render;
-$("#export").onclick=async()=>{let blob=new Blob([JSON.stringify({app:"REPAIR_AI_OFFLINE",version:3,exportedAt:new Date().toISOString(),technicians:getTechnicians(),jobs:await all(),catalog:await allCatalog()},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`REPAIR_AI_Backup_${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);say("Đã tạo file sao lưu")};
-$("#import").onclick=async()=>{let f=$("#importFile").files[0];if(!f)return say("Hãy chọn file sao lưu");if(!confirm("Khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại. Tiếp tục?"))return;try{let x=JSON.parse(await f.text());if(x.app!=="REPAIR_AI_OFFLINE"||!Array.isArray(x.jobs))throw 0;if(Array.isArray(x.technicians))localStorage.setItem(TECHNICIANS_KEY,JSON.stringify(x.technicians.filter(n=>typeof n==="string"&&n.trim())));for(let j of await all())await del(j.id);for(let j of x.jobs)await put(j);for(let c of await allCatalog())await delCatalog(c.id);for(let c of (Array.isArray(x.catalog)?x.catalog:[]))await putCatalog(c);$("#importFile").value="";render();renderCatalog();say("Đã khôi phục "+x.jobs.length+" phiếu và "+(x.catalog||[]).length+" linh kiện")}catch{say("File sao lưu không hợp lệ")}};
+async function exportBackup(){
+  try{
+    const jobs=await all(),catalog=await allCatalog(),technicians=getTechnicians();
+    const payload={app:"REPAIR_AI_OFFLINE",version:4,exportedAt:new Date().toISOString(),technicians,jobs,catalog,
+      integrity:{jobCount:jobs.length,catalogCount:catalog.length,technicianCount:technicians.length}};
+    const json=JSON.stringify(payload,null,2);
+    const blob=new Blob([json],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=`FixTrack_Backup_${today()}.json`;
+    a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    say(`Đã tạo bản sao lưu: ${jobs.length} phiếu, ${catalog.length} linh kiện`);
+  }catch(err){console.error("Backup export failed:",err);say("Sao lưu thất bại. Hãy thử lại và kiểm tra dung lượng thiết bị.");}
+}
+function validateBackup(x){
+  if(!x||x.app!=="REPAIR_AI_OFFLINE"||!Array.isArray(x.jobs))throw new Error("Sai định dạng hoặc thiếu danh sách phiếu");
+  if(x.jobs.some(j=>!j||typeof j!=="object"||typeof j.id!=="string"||!j.id.trim()))throw new Error("Phiếu thiếu mã định danh");
+  const ids=x.jobs.map(j=>j.id);if(new Set(ids).size!==ids.length)throw new Error("Mã phiếu bị trùng");
+  const hasCatalog=Array.isArray(x.catalog),catalog=hasCatalog?x.catalog:[];
+  if(catalog.some(c=>!c||typeof c!=="object"||typeof c.id!=="string"||!c.id.trim()))throw new Error("Linh kiện thiếu mã định danh");
+  const cids=catalog.map(c=>c.id);if(new Set(cids).size!==cids.length)throw new Error("Mã linh kiện bị trùng");
+  const hasTechnicians=Array.isArray(x.technicians),technicians=hasTechnicians?x.technicians.filter(n=>typeof n==="string"&&n.trim()):[];
+  return {jobs:x.jobs,catalog,technicians,hasCatalog,hasTechnicians};
+}
+async function replaceAllData(payload){
+  return new Promise((resolve,reject)=>{
+    let tx;
+    const stores=payload.hasCatalog?[STORE,CATALOG]:[STORE];
+    try{tx=database.transaction(stores,"readwrite");}
+    catch(err){reject(err);return;}
+    const jobStore=tx.objectStore(STORE);
+    jobStore.clear();
+    for(const job of payload.jobs)jobStore.put(job);
+    if(payload.hasCatalog){
+      const partStore=tx.objectStore(CATALOG);
+      partStore.clear();
+      for(const part of payload.catalog)partStore.put(part);
+    }
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error||new Error("Giao dịch IndexedDB thất bại"));
+    tx.onabort=()=>reject(tx.error||new Error("Khôi phục đã bị hủy"));
+  });
+}
+$("#export").onclick=exportBackup;
+$("#import").onclick=async()=>{
+  const f=$("#importFile").files[0];if(!f)return say("Hãy chọn file sao lưu trước");
+  try{
+    const raw=await f.text(),parsed=JSON.parse(raw),payload=validateBackup(parsed);
+    const summary=`File: ${f.name}\nNgày sao lưu: ${parsed.exportedAt||"Không có thông tin"}\nPhiếu sửa chữa: ${payload.jobs.length}\nLinh kiện: ${payload.hasCatalog?payload.catalog.length:"Không có trong file (giữ nguyên)"}\n\nKhôi phục sẽ thay thế dữ liệu hiện tại. Bạn có muốn tiếp tục?`;
+    if(!confirm(summary))return;
+    await replaceAllData(payload);
+    let technicianWarning="";
+    if(payload.hasTechnicians){
+      try{localStorage.setItem(TECHNICIANS_KEY,JSON.stringify(payload.technicians));}
+      catch(err){console.warn("Technician list could not be saved:",err);technicianWarning=" (Lưu ý: danh sách kỹ thuật viên chưa cập nhật được)";}
+    }
+    const restoredJobs=await all(),restoredCatalog=await allCatalog();
+    if(restoredJobs.length!==payload.jobs.length||(payload.hasCatalog&&restoredCatalog.length!==payload.catalog.length))throw new Error("Số lượng dữ liệu sau khôi phục không khớp");
+    $("#importFile").value="";renderTechnicians();render();renderCatalog();
+    say(`Khôi phục thành công: ${restoredJobs.length} phiếu, ${payload.hasCatalog?restoredCatalog.length+" linh kiện":"đã giữ nguyên danh mục linh kiện"}${technicianWarning}`);
+  }catch(err){
+    console.error("Backup restore failed:",err);
+    say("Khôi phục thất bại: "+(err?.message||"Không đọc được file"));
+  }
+};
 $("#clear").onclick=async()=>{if(!confirm("Xóa tất cả phiếu và ảnh trên điện thoại?"))return;for(let j of await all())await del(j.id);for(let c of await allCatalog())await delCatalog(c.id);render();renderCatalog();say("Đã xóa dữ liệu")};
 async function init(){try{database=await openDB();renderTechnicians();resetCatalogForm();$("#received").value=today();$("#today");if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});render()}catch(e){console.error(e);alert("Trình duyệt không hỗ trợ IndexedDB. Hãy dùng Chrome hoặc Safari bản mới.")}}init();
