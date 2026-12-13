@@ -1,4 +1,4 @@
-# FixTrack — Repair Management v1.9
+# FixTrack — Repair Management v0.5
 
 ## Tính năng
 - Tạo phiếu: ảnh bảng mạch, khách hàng, điện thoại, địa chỉ nhà khách hàng, địa chỉ nơi sửa chữa, thiết bị, lỗi, ngày nhận, hẹn trả, thời gian sửa, ưu tiên, trạng thái, giá, đã thu, ghi chú.
@@ -99,30 +99,10 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Dữ liệu phiếu cũ và linh kiện cũ vẫn tương thích; trường ảnh để trống nếu chưa có ảnh.
 
 
-## v1.8 — Danh mục linh kiện độc lập
+## v1.7 — Danh mục linh kiện độc lập
 - Thêm màn hình Danh mục linh kiện riêng, không nằm trong phiếu sửa chữa.
 - Lưu tên, nhóm, mã/OEM, hãng tương thích, tình trạng mới/đã qua sử dụng, số lượng, giá tham khảo, địa chỉ mua, ảnh và ghi chú.
 - Tìm kiếm, chỉnh sửa và xóa linh kiện.
 - Phiếu sửa chữa mới không còn hiển thị danh sách chi tiết linh kiện dài dòng. Dữ liệu linh kiện cũ đã gắn trong các phiếu cũ vẫn được giữ trong hồ sơ cũ.
 - Sao lưu/khôi phục bao gồm cả danh mục linh kiện.
 - Nâng IndexedDB lên phiên bản 2 và tạo kho `partsCatalog`; dữ liệu phiếu cũ được giữ nguyên.
-
-
-## v1.8 — Ảnh và video theo từng linh kiện
-- Bỏ thuộc tính ép mở camera để Android có thể chọn ảnh từ thư viện hoặc camera.
-- Mỗi linh kiện trong phiếu có thể thêm ảnh riêng và video riêng.
-- Xem trước video, xem lại trong chi tiết phiếu và tải video về.
-- Ảnh/video được lưu trong dữ liệu phiếu và nằm trong file sao lưu JSON.
-- Giới hạn video 25 MB mỗi tệp; ảnh tối đa 15 MB trước khi nén.
-
-
-## Cập nhật v1.9 — Sao lưu và khôi phục an toàn
-- Xuất JSON phiên bản 4, gồm phiếu sửa chữa, danh mục linh kiện, kỹ thuật viên và số lượng kiểm tra.
-- Kiểm tra file JSON, mã phiếu/mã linh kiện và mã trùng trước khi ghi dữ liệu.
-- Hỗ trợ file sao lưu cũ phiên bản 2/3 (nếu đúng cấu trúc REPAIR_AI_OFFLINE).
-- Khôi phục phiếu và danh mục trong một giao dịch IndexedDB read-write; nếu giao dịch lỗi, IndexedDB tự hủy thay đổi thay vì xóa dở dữ liệu.
-- Hiển thị tên file, ngày sao lưu và số lượng dữ liệu trước khi xác nhận khôi phục.
-- Đọc lại dữ liệu sau khôi phục để đối chiếu số lượng.
-- Thông báo lỗi cụ thể hơn; không còn xóa từng phiếu bằng nhiều giao dịch riêng lẻ.
-
-**Lưu ý:** Sao lưu vẫn là file cục bộ do người dùng tải xuống. Sau khi xuất, hãy kiểm tra thư mục Tải xuống và giữ ít nhất hai bản sao ở hai nơi khác nhau. Phiên bản này chưa được kiểm thử trực tiếp trên thiết bị Android của người dùng; cần thử bằng bản sao lưu phụ trước khi khôi phục dữ liệu quan trọng.
