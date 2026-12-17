@@ -112,3 +112,9 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Sắp xếp các nút trong chi tiết phiếu thành lưới 2 cột để nút Xuất PDF không bị ép hẹp hoặc khuất trên màn hình nhỏ.
 - Giữ nguyên dữ liệu IndexedDB và các chức năng chia sẻ Zalo, định vị khách hàng.
 - Sau khi thay tệp trên GitHub Pages, đóng hẳn PWA rồi mở lại để Service Worker tải phiên bản mới.
+
+
+## FixTrack v1.7.2 – Sửa xuất PDF trên Android
+- Không mở cửa sổ bật lên mới; tạo vùng in ẩn trong trang hiện tại để giảm lỗi bị trình duyệt/PWA chặn popup.
+- Khi bấm Xuất PDF, chọn “Lưu dưới dạng PDF” trong màn hình in Android.
+- Sau khi cập nhật, tải lại ứng dụng để Service Worker nhận cache mới.
