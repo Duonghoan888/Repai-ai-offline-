@@ -76,3 +76,18 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Loại thiết bị và hãng sản xuất được chọn từ danh sách thả xuống.
 - Có lựa chọn Khác.
 - Giá trị thiết bị/hãng tùy chỉnh đã lưu từ các phiếu cũ vẫn được giữ khi mở phiếu.
+
+
+## FixTrack v1.4 – Thời gian sửa dự kiến
+- Chuyển thời gian sửa thành danh sách chọn sẵn: 30 phút, 1–12 giờ và 1–7 ngày.
+- Giá trị vẫn được lưu theo giờ để tương thích với dữ liệu phiếu cũ.
+- Thời gian tùy chỉnh đã lưu trước đây vẫn được giữ khi mở phiếu.
+
+
+## FixTrack v1.5 – Định vị khách hàng
+- Lấy tọa độ GPS khi người dùng chủ động bấm nút và cấp quyền vị trí cho trình duyệt.
+- Chọn điểm trực tiếp trên bản đồ OpenStreetMap (cần Internet), hoặc nhập vĩ độ/kinh độ thủ công.
+- Lưu tọa độ cùng từng phiếu sửa chữa; phiếu cũ không có tọa độ vẫn mở bình thường.
+- Chi tiết phiếu có liên kết mở Google Maps và chỉ đường.
+- Tọa độ nằm trong dữ liệu phiếu nên tự đi theo file JSON khi xuất/khôi phục.
+- Cập nhật cache PWA để trình duyệt tải phiên bản mới.
