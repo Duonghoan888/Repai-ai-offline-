@@ -99,3 +99,10 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Nội dung chia sẻ gồm thông tin khách hàng, thiết bị, tình trạng, lịch hẹn, chi phí, bảo hành và liên kết Google Maps nếu có tọa độ.
 - Nếu thiết bị không hỗ trợ chia sẻ, ứng dụng thử sao chép nội dung để người dùng dán vào Zalo.
 - Không tự động gửi tin nhắn; người dùng xem lại và chủ động bấm gửi trong Zalo.
+
+
+## FixTrack v1.7 — Xuất PDF
+- Trong chi tiết từng phiếu, chọn **Xuất PDF**.
+- Trình duyệt mở trang in; chọn **Lưu dưới dạng PDF / Save as PDF** để lưu phiếu thành tệp PDF.
+- Bản PDF gồm thông tin khách hàng, thiết bị, lỗi, sửa chữa, chi phí, thanh toán, bảo hành, linh kiện và liên kết bản đồ (nếu có).
+- Trên Android, nếu không thấy cửa sổ in, hãy cho phép cửa sổ bật lên (pop-up) cho trang GitHub Pages rồi thử lại.
