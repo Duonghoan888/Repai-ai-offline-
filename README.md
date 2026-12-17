@@ -91,3 +91,11 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Chi tiết phiếu có liên kết mở Google Maps và chỉ đường.
 - Tọa độ nằm trong dữ liệu phiếu nên tự đi theo file JSON khi xuất/khôi phục.
 - Cập nhật cache PWA để trình duyệt tải phiên bản mới.
+
+
+## FixTrack v1.6 – Chia sẻ phiếu qua Zalo
+- Bổ sung nút Chia sẻ Zalo trong màn hình chi tiết từng phiếu.
+- Dùng bảng chia sẻ hệ thống trên điện thoại; chọn Zalo để gửi nội dung phiếu.
+- Nội dung chia sẻ gồm thông tin khách hàng, thiết bị, tình trạng, lịch hẹn, chi phí, bảo hành và liên kết Google Maps nếu có tọa độ.
+- Nếu thiết bị không hỗ trợ chia sẻ, ứng dụng thử sao chép nội dung để người dùng dán vào Zalo.
+- Không tự động gửi tin nhắn; người dùng xem lại và chủ động bấm gửi trong Zalo.
