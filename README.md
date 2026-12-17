@@ -106,3 +106,9 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Trình duyệt mở trang in; chọn **Lưu dưới dạng PDF / Save as PDF** để lưu phiếu thành tệp PDF.
 - Bản PDF gồm thông tin khách hàng, thiết bị, lỗi, sửa chữa, chi phí, thanh toán, bảo hành, linh kiện và liên kết bản đồ (nếu có).
 - Trên Android, nếu không thấy cửa sổ in, hãy cho phép cửa sổ bật lên (pop-up) cho trang GitHub Pages rồi thử lại.
+
+
+## FixTrack v1.7.1 — Hiển thị nút Xuất PDF trên điện thoại
+- Sắp xếp các nút trong chi tiết phiếu thành lưới 2 cột để nút Xuất PDF không bị ép hẹp hoặc khuất trên màn hình nhỏ.
+- Giữ nguyên dữ liệu IndexedDB và các chức năng chia sẻ Zalo, định vị khách hàng.
+- Sau khi thay tệp trên GitHub Pages, đóng hẳn PWA rồi mở lại để Service Worker tải phiên bản mới.
