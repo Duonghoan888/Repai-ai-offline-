@@ -118,3 +118,11 @@ Media update v0.5: attach multiple videos and audio files to a repair ticket, pr
 - Không mở cửa sổ bật lên mới; tạo vùng in ẩn trong trang hiện tại để giảm lỗi bị trình duyệt/PWA chặn popup.
 - Khi bấm Xuất PDF, chọn “Lưu dưới dạng PDF” trong màn hình in Android.
 - Sau khi cập nhật, tải lại ứng dụng để Service Worker nhận cache mới.
+
+
+## FixTrack v1.7.3 – Làm lại chức năng xuất PDF
+- Bỏ popup `about:blank` và iframe in ẩn.
+- Dùng nội dung phiếu được dựng trực tiếp trong trang hiện tại và gọi hộp thoại in của trình duyệt ngay từ thao tác chạm.
+- Trên Android, trong màn hình in chọn **Lưu dưới dạng PDF / Save as PDF**.
+- Không thay đổi cấu trúc IndexedDB hoặc dữ liệu phiếu.
+- Cache PWA được nâng lên `fixtrack-v1.7.3-main-print-1`.
